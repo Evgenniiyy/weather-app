@@ -1,0 +1,78 @@
+:root {
+  color-scheme: dark;
+  --ink-0: #07080c;
+  --ink-1: #0b0d13;
+  --ink-2: #11131b;
+  --ivory: #f3eee3;
+  --muted: #a19b8e;
+  --gold: #c9a96a;
+  --gold-bright: #e8cf96;
+  --gold-dim: rgba(201, 169, 106, 0.14);
+  --line: rgba(201, 169, 106, 0.16);
+  --line-strong: rgba(201, 169, 106, 0.36);
+  --danger: #d98a7a;
+  --radius: 18px;
+  --shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  --serif: Bahnschrift SemiBold, 'Bahnschrift SemiBold', 'Bahnschrift SemiBold', serif;
+  --sans: 'Bahnschrift SemiBold', system-ui, -apple-system, 'Bahnschrift SemiBold', sans-serif;
+  font-family: var(--sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ivory);
+  background:
+    radial-gradient(1100px 620px at 12% -12%, rgba(201, 169, 106, 0.13), transparent 62%),
+    radial-gradient(900px 520px at 92% 2%, rgba(96, 116, 170, 0.1), transparent 58%),
+    linear-gradient(180deg, var(--ink-0), var(--ink-1) 48%, #08090d);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.035) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--gold-bright);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+}
