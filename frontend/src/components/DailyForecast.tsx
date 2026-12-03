@@ -5,15 +5,17 @@ import type { DailyWeather } from '../types/weather';
 interface DailyForecastProps {
   daily: DailyWeather;
   units: Record<string, string>;
+  className?: string;
 }
 
-export function DailyForecast({ daily, units }: DailyForecastProps) {
+export function DailyForecast({ daily, units, className = '' }: DailyForecastProps) {
   const temperatureUnit = units.temperature_2m_max ?? '°C';
 
   return (
-    <section className="card daily">
-      <header className="card__header">
+    <section className={`tile daily ${className}`.trim()}>
+      <header className="tile__head">
         <h2>Прогноз на неделю</h2>
+        <span className="muted">7 дней</span>
       </header>
 
       <ul className="daily__list">
@@ -30,15 +32,13 @@ export function DailyForecast({ daily, units }: DailyForecastProps) {
               <span className="daily__precip">
                 {precipitation !== null && precipitation !== undefined
                   ? `💧 ${precipitation}%`
-                  : ''}
+                  : '—'}
               </span>
-              <span className="daily__temps">
-                <span className="daily__max">
-                  {formatTemperature(daily.temperature_2m_max[index], temperatureUnit)}
-                </span>
-                <span className="daily__min">
-                  {formatTemperature(daily.temperature_2m_min[index], temperatureUnit)}
-                </span>
+              <span className="daily__max">
+                {formatTemperature(daily.temperature_2m_max[index], temperatureUnit)}
+              </span>
+              <span className="daily__min">
+                {formatTemperature(daily.temperature_2m_min[index], temperatureUnit)}
               </span>
             </li>
           );

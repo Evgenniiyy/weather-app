@@ -5,6 +5,7 @@ import type { HourlyWeather } from '../types/weather';
 interface HourlyForecastProps {
   hourly: HourlyWeather;
   units: Record<string, string>;
+  className?: string;
 }
 
 interface HourlyPoint {
@@ -13,7 +14,11 @@ interface HourlyPoint {
   code: number | null;
 }
 
-export function HourlyForecast({ hourly, units }: HourlyForecastProps) {
+export function HourlyForecast({
+  hourly,
+  units,
+  className = '',
+}: HourlyForecastProps) {
   const points: HourlyPoint[] = hourly.time.slice(0, 24).flatMap((time, index) => {
     const temp = hourly.temperature_2m[index];
     if (temp === null || temp === undefined) {
@@ -49,10 +54,10 @@ export function HourlyForecast({ hourly, units }: HourlyForecastProps) {
   const temperatureUnit = units.temperature_2m ?? '°C';
 
   return (
-    <section className="card hourly">
-      <header className="card__header">
+    <section className={`tile hourly ${className}`.trim()}>
+      <header className="tile__head">
         <h2>Почасовой прогноз</h2>
-        <span className="muted">ближайшие 24 часа</span>
+        <span className="muted">24 часа</span>
       </header>
 
       <div className="hourly__chart">

@@ -4,10 +4,12 @@ import { getWeather, reverseGeocode } from './api/weather';
 import { CurrentWeather } from './components/CurrentWeather';
 import { DailyForecast } from './components/DailyForecast';
 import { HourlyForecast } from './components/HourlyForecast';
-import { NeuralBackdrop } from './components/NeuralBackdrop';
+import { MetricTile } from './components/MetricTile';
 import { SearchBar } from './components/SearchBar';
+import { SunTile } from './components/SunTile';
 import { UnitToggle } from './components/UnitToggle';
 import { useGeolocation } from './hooks/useGeolocation';
+import { formatNumber } from './lib/format';
 import type { GeoLocation, UnitSystem, WeatherResponse } from './types/weather';
 
 function readStoredUnits(): UnitSystem {
@@ -127,10 +129,11 @@ export default function App() {
     (coordinates !== null && !location && !error);
   const isBusy = loading || isBootstrapping;
 
+  const temperatureUnit = weather?.current_units.temperature_2m ?? '°C';
+  const humidity = weather?.current.relative_humidity_2m ?? null;
+
   return (
     <div className="app">
-      <NeuralBackdrop />
-
       <header className="app__header">
         <div className="brand">
           <span className="brand__mark" aria-hidden="true">
@@ -138,7 +141,7 @@ export default function App() {
           </span>
           <div>
             <h1>Погода</h1>
-            <p className="brand__tagline">Neuro Classic</p>
+            <p className="brand__tagline">Bento forecast</p>
           </div>
         </div>
 
@@ -176,10 +179,53 @@ export default function App() {
         {!isBusy && error && <div className="state state--error">{error}</div>}
 
         {!isBusy && !error && weather && location && (
-          <div className="forecast">
-            <CurrentWeather weather={weather} locationName={locationName} />
-            <HourlyForecast hourly={weather.hourly} units={weather.hourly_units} />
-            <DailyForecast daily={weather.daily} units={weather.daily_units} />
+          <div className="bento">
+            <CurrentWeather
+              className="bento__current"
+              weather={weather}
+              locationName={locationName}
+            />
+
+            <MetricTile
+              className="bento__feels"
+              label="Ощущается"
+              icon="🌡️"
+              value={formatNumber(weather.current.apparent_temperature)}
+              unit={temperatureUnit}
+            />
+            <MetricTile
+              className="bento__humidity"
+              label="Влажность"
+              icon="💧"
+              value={formatNumber(humidity)}
+              unit={humidity !== null ? '%' : undefined}
+            />
+            <MetricTile
+              className="bento__wind"
+              label="Ветер"
+              icon="💨"
+              value={formatNumber(weather.current.wind_speed_10m, 1)}
+              unit={weather.current_units.wind_speed_10m}
+            />
+            <MetricTile
+              className="bento__precip"
+              label="Осадки"
+              icon="☔"
+              value={formatNumber(weather.current.precipitation, 1)}
+              unit={weather.current_units.precipitation}
+            />
+
+            <HourlyForecast
+              className="bento__hourly"
+              hourly={weather.hourly}
+              units={weather.hourly_units}
+            />
+            <SunTile className="bento__sun" daily={weather.daily} />
+            <DailyForecast
+              className="bento__daily"
+              daily={weather.daily}
+              units={weather.daily_units}
+            />
           </div>
         )}
 
