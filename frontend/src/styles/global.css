@@ -3,7 +3,7 @@
   --bg-0: #475796;
   --bg-1: #e4e4e4;
   --tile: #161719;
-  --tile-soft: #191c24;
+  --tile-soft: #29879d;
   --ivory: #aa9c77;
   --muted: #979baa;
   --gold: #c9a96a;
@@ -11,11 +11,54 @@
   --line: rgba(255, 255, 255, 0.07);
   --line-strong: rgba(255, 255, 255, 0.16);
   --danger: #e08d7d;
+  --text-body: #aa9c77;
+  --text-link: #e8cf96;
+  --text-muted: #979baa;
+  --text-brand-title: #e4f8f5;
+  --text-brand-tagline: #e4f8f5;
+  --text-brand-mark: #4590ba;
+  --text-button: #212226;
+  --text-button-hover: #e8cf96;
+  --text-unit-toggle: #979baa;
+  --text-unit-toggle-active: #1a140a;
+  --text-search-icon: #c9a96a;
+  --text-search-input: #4e5a5c;
+  --text-search-placeholder: #979baa;
+  --text-search-result: #e4ffff;
+  --text-search-result-meta: #c9ccd3;
+  --text-search-result-hover: #fff4f4;
+  --text-search-error: #e08d7d;
+  --text-search-empty: #979baa;
+  --text-geo-hint: #979baa;
+  --text-tile-label: #29545e;
+  --text-tile-title: #378fa3;
+  --text-tile-meta: #378fa3;
+  --text-current-location: #29545e;
+  --text-current-temp: #378fa3;
+  --text-current-desc: #378fa3;
+  --text-current-feels: #575d74;
+  --text-current-foot: #979baa;
+  --text-metric-value: #378fa3;
+  --text-metric-unit: #378fa3;
+  --text-metric-hint: #979baa;
+  --text-hourly-temp: #378fa3;
+  --text-hourly-label: #466c75;
+  --text-sun-caption: #466c75;
+  --text-sun-value: #378fa3;
+  --text-daily-day: #485583;
+  --text-daily-precip: #485583;
+  --text-daily-max: #485583;
+  --text-daily-min: #485583;
+  --text-state: #979baa;
+  --text-state-error: #e08d7d;
+  --text-footer: #000;
+  --text-footer-link: #000;
+  --text-footer-sep: rgba(255, 255, 255, 0.16);
   --radius: 24px;
   --shadow: 0 18px 44px rgba(249, 245, 245, 0.971);
   --sans:
-    'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue',
-    Arial, sans-serif;
+    'Museo Slab', 'sans-serif', -apple-system, BlinkMacSystemFont, 'sans-serif',
+    sans-serif, sans-serif;
   font-family: var(--sans);
 }
 
@@ -32,7 +75,7 @@ body,
 body {
   margin: 0;
   min-height: 100vh;
-  color: var(--ivory);
+  color: var(--text-body);
   background:
     radial-gradient(900px 520px at 8% -8%, rgba(201, 169, 106, 0.08), transparent 60%),
     radial-gradient(760px 480px at 96% 0%, rgba(96, 116, 170, 0.07), transparent 58%),
@@ -48,7 +91,7 @@ button {
 }
 
 a {
-  color: var(--gold-bright);
+  color: var(--text-link);
   text-decoration: none;
 }
 
@@ -58,7 +101,7 @@ a:hover {
 }
 
 .muted {
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 h1,

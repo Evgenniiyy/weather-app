@@ -32,12 +32,13 @@
   height: 44px;
   border-radius: 14px;
   background: #e2e4e9;
-  color: #4590ba;
+  color: var(--text-brand-mark);
   font-size: 18px;
 }
 
 .brand h1 {
   margin: 0;
+  color: var(--text-brand-title);
   font-size: 22px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -48,7 +49,7 @@
   font-size: 10px;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--text-brand-tagline);
 }
 
 .app__actions {
@@ -67,7 +68,7 @@
   border-radius: 999px;
   border: 1px solid var(--line);
   background: #e2e4e9;
-  color: var(--ivory);
+  color: var(--text-button);
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -79,7 +80,7 @@
 
 .ghost-button:hover:not(:disabled) {
   border-color: var(--line-strong);
-  color: var(--gold-bright);
+  color: var(--text-button-hover);
   background: var(--tile-soft);
 }
 
@@ -101,7 +102,7 @@
   background: transparent;
   padding: 6px 14px;
   border-radius: 999px;
-  color: var(--muted);
+  color: var(--text-unit-toggle);
   font-size: 12px;
   letter-spacing: 0.06em;
   transition:
@@ -110,8 +111,8 @@
 }
 
 .unit-toggle button.is-active {
-  background: var(--gold-bright);
-  color: #1a140a;
+  background: #a9cee2;
+  color: var(--text-unit-toggle-active);
 }
 
 .app__main {
@@ -145,7 +146,7 @@
 }
 
 .search__icon {
-  color: var(--gold);
+  color: var(--text-search-icon);
   font-size: 15px;
 }
 
@@ -154,13 +155,13 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--ivory);
+  color: var(--text-search-input);
   font-size: 16px;
   letter-spacing: 0.01em;
 }
 
 .search input::placeholder {
-  color: var(--muted);
+  color: var(--text-search-placeholder);
 }
 
 .search__spinner {
@@ -204,29 +205,35 @@
   border: 0;
   border-radius: 10px;
   background: transparent;
+  color: var(--text-search-result);
   text-align: left;
   transition: background 0.16s ease;
 }
 
 .search__results button:hover {
+  color: var(--text-search-result-hover);
   background: rgba(201, 169, 106, 0.1);
+}
+
+.search__results .muted {
+  color: var(--text-search-result-meta);
 }
 
 .search__error {
   margin: 10px 4px 0;
-  color: var(--danger);
+  color: var(--text-search-error);
   font-size: 13px;
 }
 
 .search__empty {
   margin: 10px 4px 0;
-  color: var(--muted);
+  color: var(--text-search-empty);
   font-size: 13px;
 }
 
 .geo-hint {
   margin: -6px 2px 0;
-  color: var(--muted);
+  color: var(--text-geo-hint);
   font-size: 12px;
   letter-spacing: 0.04em;
 }
@@ -268,9 +275,10 @@
 }
 
 .tile__label {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 0.22em;
+  color: var(--text-tile-label);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
@@ -284,11 +292,13 @@
 
 .tile__head h2 {
   margin: 0;
+  color: var(--text-tile-title);
   font-size: 16px;
   letter-spacing: 0.01em;
 }
 
 .tile__head .muted {
+  color: var(--text-tile-meta);
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -308,7 +318,7 @@
 }
 
 .current__location {
-  color: var(--muted);
+  color: var(--text-current-location);
   font-size: 12px;
   text-align: right;
 }
@@ -323,10 +333,12 @@
 
 .current__main {
   min-width: 0;
+  gap: 16px;
 }
 
 .current__temp {
   margin: 0;
+  color: var(--text-current-temp);
   font-size: clamp(62px, 8.5vw, 94px);
   font-weight: 600;
   line-height: 0.9;
@@ -335,12 +347,13 @@
 
 .current__desc {
   margin: 14px 0 0;
+  color: var(--text-current-desc);
   font-size: 17px;
 }
 
 .current__feels {
   margin: 6px 0 0;
-  color: var(--muted);
+  color: var(--text-current-feels);
   font-size: 13px;
 }
 
@@ -357,7 +370,7 @@
   gap: 12px;
   padding-top: 16px;
   border-top: 1px solid var(--line);
-  color: var(--muted);
+  color: var(--text-current-foot);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -383,6 +396,7 @@
 
 .metric__value {
   margin: 0;
+  color: var(--text-metric-value);
   font-size: clamp(30px, 3.4vw, 40px);
   font-weight: 600;
   line-height: 1;
@@ -391,14 +405,14 @@
 
 .metric__unit {
   margin-left: 4px;
-  color: var(--muted);
+  color: var(--text-metric-unit);
   font-size: 15px;
   font-weight: 400;
 }
 
 .metric__hint {
   margin: 0;
-  color: var(--muted);
+  color: var(--text-metric-hint);
   font-size: 12px;
 }
 
@@ -430,13 +444,13 @@
 }
 
 .hourly__temp {
-  fill: var(--gold-bright);
+  fill: var(--text-hourly-temp);
   font-size: 13px;
   font-weight: 600;
 }
 
 .hourly__label {
-  fill: var(--muted);
+  fill: var(--text-hourly-label);
   font-size: 11px;
   letter-spacing: 0.06em;
 }
@@ -469,13 +483,14 @@
 }
 
 .sun__caption {
-  color: var(--muted);
+  color: var(--text-sun-caption);
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .sun__value {
+  color: var(--text-sun-value);
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -503,7 +518,7 @@
 }
 
 .daily__day {
-  color: var(--muted);
+  color: var(--text-daily-day);
   font-size: 12px;
   letter-spacing: 0.02em;
   text-transform: capitalize;
@@ -516,17 +531,18 @@
 
 .daily__precip {
   min-height: 14px;
-  color: var(--muted);
+  color: var(--text-daily-precip);
   font-size: 11px;
 }
 
 .daily__max {
+  color: var(--text-daily-max);
   font-size: 18px;
   font-weight: 600;
 }
 
 .daily__min {
-  color: var(--muted);
+  color: var(--text-daily-min);
   font-size: 13px;
 }
 
@@ -538,13 +554,13 @@
   border-radius: var(--radius);
   border: 1px dashed var(--line);
   background: rgba(255, 255, 255, 0.02);
-  color: var(--muted);
+  color: var(--text-state);
   text-align: center;
   letter-spacing: 0.06em;
 }
 
 .state--error {
-  color: var(--danger);
+  color: var(--text-state-error);
   border-color: rgba(224, 141, 125, 0.4);
 }
 
@@ -554,14 +570,18 @@
   justify-content: center;
   gap: 8px;
   padding-top: 10px;
-  color: var(--muted);
+  color: var(--text-footer);
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
+.app__footer a {
+  color: var(--text-footer-link);
+}
+
 .app__footer-sep {
-  color: var(--line-strong);
+  color: var(--text-footer-sep);
 }
 
 @media (max-width: 960px) {

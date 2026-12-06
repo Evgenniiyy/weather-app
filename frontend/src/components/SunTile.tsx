@@ -16,7 +16,7 @@ export function SunTile({ daily, className = '' }: SunTileProps) {
 
       <div className="sun__row">
         <span className="sun__icon" aria-hidden="true">
-          🌅
+          
         </span>
         <span className="sun__text">
           <span className="sun__caption">Восход</span>
@@ -26,7 +26,7 @@ export function SunTile({ daily, className = '' }: SunTileProps) {
 
       <div className="sun__row">
         <span className="sun__icon" aria-hidden="true">
-          🌇
+          
         </span>
         <span className="sun__text">
           <span className="sun__caption">Закат</span>

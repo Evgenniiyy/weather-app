@@ -141,7 +141,7 @@ export default function App() {
           </span>
           <div>
             <h1>Погода</h1>
-            <p className="brand__tagline">Bento forecast</p>
+            <p className="brand__tagline"></p>
           </div>
         </div>
 
@@ -189,28 +189,28 @@ export default function App() {
             <MetricTile
               className="bento__feels"
               label="Ощущается"
-              icon="🌡️"
+              icon=""
               value={formatNumber(weather.current.apparent_temperature)}
               unit={temperatureUnit}
             />
             <MetricTile
               className="bento__humidity"
               label="Влажность"
-              icon="💧"
+              icon=""
               value={formatNumber(humidity)}
               unit={humidity !== null ? '%' : undefined}
             />
             <MetricTile
               className="bento__wind"
               label="Ветер"
-              icon="💨"
+              icon=""
               value={formatNumber(weather.current.wind_speed_10m, 1)}
               unit={weather.current_units.wind_speed_10m}
             />
             <MetricTile
               className="bento__precip"
               label="Осадки"
-              icon="☔"
+              icon=""
               value={formatNumber(weather.current.precipitation, 1)}
               unit={weather.current_units.precipitation}
             />
