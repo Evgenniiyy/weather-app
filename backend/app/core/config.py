@@ -33,6 +33,14 @@ class Settings(BaseSettings):
     http_timeout: float = 10.0
     cors_origins: str = "http://localhost:5173"
 
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = ""
+    llm_timeout: float = 30.0
+    llm_max_tokens: int = 400
+    llm_temperature: float = 0.4
+    llm_json_mode: bool = True
+
     @property
     def cors_origins_list(self) -> list[str]:
         """Return CORS origins as a clean list."""

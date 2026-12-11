@@ -8,6 +8,7 @@ import { MetricTile } from './components/MetricTile';
 import { SearchBar } from './components/SearchBar';
 import { SunTile } from './components/SunTile';
 import { UnitToggle } from './components/UnitToggle';
+import { WeatherAssistant } from './components/WeatherAssistant';
 import { useGeolocation } from './hooks/useGeolocation';
 import { formatNumber } from './lib/format';
 import type { GeoLocation, UnitSystem, WeatherResponse } from './types/weather';
@@ -227,6 +228,14 @@ export default function App() {
               units={weather.daily_units}
             />
           </div>
+        )}
+
+        {!isBusy && !error && weather && location && (
+          <WeatherAssistant
+            weather={weather}
+            locationName={locationName}
+            units={units}
+          />
         )}
 
         {!isBusy && !error && !weather && (

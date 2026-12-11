@@ -11,9 +11,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app import __version__
-from app.api.routes import geocoding, health, weather
+from app.api.routes import assistant, geocoding, health, weather
 from app.core.config import get_settings
-from app.core.exceptions import UpstreamServiceError
+from app.core.exceptions import AssistantNotConfiguredError, UpstreamServiceError
 from app.core.logging import setup_logging
 
 
@@ -42,7 +42,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins_list,
     allow_credentials=False,
-    allow_methods=["GET"],
+    allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
 
@@ -69,6 +69,21 @@ async def upstream_error_handler(_: Request, exc: UpstreamServiceError) -> JSONR
     )
 
 
+@app.exception_handler(AssistantNotConfiguredError)
+async def assistant_not_configured_handler(
+    _: Request, __: AssistantNotConfiguredError
+) -> JSONResponse:
+    """Tell the client that the LLM assistant needs configuration."""
+    return JSONResponse(
+        status_code=503,
+        content={
+            "error": "assistant_not_configured",
+            "detail": "LLM assistant is not configured",
+        },
+    )
+
+
 app.include_router(health.router, prefix="/api/v1")
 app.include_router(geocoding.router, prefix="/api/v1")
 app.include_router(weather.router, prefix="/api/v1")
+app.include_router(assistant.router, prefix="/api/v1")

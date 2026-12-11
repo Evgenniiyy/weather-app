@@ -8,3 +8,7 @@ class UpstreamServiceError(Exception):
         self.service = service
         self.detail = detail
         super().__init__(f"{service}: {detail}")
+
+
+class AssistantNotConfiguredError(Exception):
+    """Raised when the LLM assistant credentials are incomplete."""

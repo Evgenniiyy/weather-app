@@ -6,7 +6,8 @@ React отображает текущую погоду, почасовой гр�
 При первом открытии приложение определяет город по геолокации браузера
 (обратный геокодинг через [Nominatim/OSM](https://nominatim.openstreetmap.org/)).
 Оформление — тёмный bento: плоские плитки разного размера, мягкие тональные
-акценты и золотая подсветка ключевых значений.
+акценты и золотая подсветка ключевых значений. Плавающий ИИ-помощник подсказывает,
+как одеться и чего ждать от погоды.
 
 ## Стек
 
@@ -26,18 +27,18 @@ weather/
 ├─ docker-compose.yml
 ├─ backend/
 │  ├─ app/
-│  │  ├─ api/routes/     # health, geocoding, weather
+│  │  ├─ api/routes/     # health, geocoding, weather, assistant
 │  │  ├─ core/           # config, logging, exceptions
 │  │  ├─ schemas/        # Pydantic-модели
-│  │  ├─ services/       # клиент Open-Meteo
+│  │  ├─ services/       # клиенты Open-Meteo и LLM
 │  │  └─ main.py
 │  └─ tests/
 └─ frontend/
    └─ src/
       ├─ api/            # HTTP-клиент
-      ├─ components/     # UI-компоненты
+      ├─ components/     # UI-компоненты, ИИ-помощник
       ├─ hooks/          # useDebounce, useGeolocation
-      ├─ lib/            # форматирование, WMO-коды
+      ├─ lib/            # форматирование, WMO-коды, payload помощника
       └─ types/
 ```
 
@@ -60,9 +61,43 @@ Copy-Item .env.example .env
 | `NOMINATIM_USER_AGENT`| User-Agent для Nominatim (обязателен, укажите свой контакт/URL)   |
 | `HTTP_TIMEOUT`        | Таймаут запросов к внешним API, секунды                           |
 | `CORS_ORIGINS`        | Разрешённые origin'ы через запятую                                 |
+| `LLM_BASE_URL`        | OpenAI-совместимый endpoint провайдера LLM                        |
+| `LLM_API_KEY`         | Ключ провайдера LLM (только backend)                              |
+| `LLM_MODEL`           | Имя/ID модели                                                     |
+| `LLM_TIMEOUT`         | Таймаут запроса к LLM, секунды                                    |
+| `LLM_MAX_TOKENS`      | Максимум токенов в ответе                                         |
+| `LLM_TEMPERATURE`     | Температура генерации                                             |
+| `LLM_JSON_MODE`       | Просить у провайдера JSON-режим (`true`/`false`)                  |
 
 > Бесплатный тариф Open-Meteo не требует API-ключа. Если ключ задан, бэкенд
 > добавляет его к запросам, а фронтенд ключ никогда не видит.
+
+## ИИ-помощник
+
+В правом нижнем углу есть плавающая кнопка «ИИ-помощник». По клику она
+показывает краткий прогноз на сегодня, список того, как одеться, и практичные
+советы. Совет запрашивается по открытию/кнопке «Обновить» и кэшируется до смены
+локации, единиц или времени погоды.
+
+Помощник работает через любой OpenAI-совместимый API. Заполните в `.env`:
+
+```ini
+LLM_BASE_URL=https://openrouter.ai/api/v1
+LLM_API_KEY=ваш-ключ
+LLM_MODEL=provider/model:free
+```
+
+Примеры endpoint'ов:
+
+| Провайдер          | `LLM_BASE_URL`                                              |
+| ------------------ | ----------------------------------------------------------- |
+| Google AI Studio   | `https://generativelanguage.googleapis.com/v1beta/openai`   |
+| OpenRouter         | `https://openrouter.ai/api/v1`                              |
+| Groq               | `https://api.groq.com/openai/v1`                            |
+
+ID модели берите в панели провайдера: у бесплатных тарифов он меняется. Если
+`LLM_*` не заданы, приложение продолжает работать, а помощник сообщает, что его
+нужно настроить. Ключ никогда не передаётся во frontend.
 
 ## Локальный запуск
 
@@ -107,10 +142,12 @@ docker compose up --build
 | GET   | `/api/v1/geocode`          | Поиск локации: `?name=Москва&count=5`         |
 | GET   | `/api/v1/reverse-geocode`  | Координаты → город: `?latitude=..&longitude=..` |
 | GET   | `/api/v1/weather`          | Прогноз: `?latitude=55.75&longitude=37.61`    |
+| POST  | `/api/v1/assistant`        | Совет по одежде по сводке погоды              |
 
 Дополнительно у `/weather` есть `units=metric|imperial` и
 `forecast_days=1..16`. Ошибки внешнего API возвращаются как `502` с телом
-`{"error": "upstream_error", ...}`.
+`{"error": "upstream_error", ...}`. Если помощник не настроен, `/assistant`
+возвращает `503` с `{"error": "assistant_not_configured"}`.
 
 ## Геолокация
 
